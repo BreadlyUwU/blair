@@ -32,7 +32,8 @@ pub struct ConfigurationExtra {
 #[derive(Deserialize, Clone)]
 pub struct Fediverse {
     pub name: String,
-    pub url: String,
+    pub handle: String,
+    pub server_url: String,
     pub health_endpoint: String,
 }
 
