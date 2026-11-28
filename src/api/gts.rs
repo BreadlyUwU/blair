@@ -16,8 +16,8 @@ pub async fn serve() -> HttpResponse {
     match &BLAIR.extra.fediverse {
         Some(fedi) => {
             match check(&fedi.health_endpoint).await {
-                true => HttpResponse::Ok().content_type("application/json").body(r#"{"ok":"instance online"}"#),
-                false => HttpResponse::ServiceUnavailable().append_header(("Retry-After", "300")).content_type("application/json").body(r#"{"ok":"instance offline"}"#),
+                true => HttpResponse::Ok().content_type("application/json").body(r#"{"online": true}"#),
+                false => HttpResponse::Ok().append_header(("Retry-After", "300")).content_type("application/json").body(r#"{"online": false}"#),
             }
         },
         None => HttpResponse::InternalServerError().content_type("application/json").body(r#"{"error":"no instance set in B⋅LAIR's configuration"}"#),
