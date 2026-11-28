@@ -1,6 +1,10 @@
 {% if let Some(fediverse) = config.extra.fediverse %}
     {% call window::draw(id="fedi-status-window", title=fediverse.name, style="display:none;") %}
         {# <a href="{{ fediverse.server_url }}" rel="me"><div style="height: 60px; background: left / auto no-repeat url('./static/images/catjam.gif');"></div></a> #}
-        <a href="{{ fediverse.server_url }}" rel="me"><div id="fedi-status" endpoint="{{ fediverse.health_endpoint }}" style="height: 60px;"></div></a>
+        <a href="{{ fediverse.server_url }}" rel="me" style="text-decoration: none;">
+            <div id="fedi-status" style="height: 8px; background: url('{{ get_url("/static/images/loading-bar.gif") }}');" online-asset="{{ get_url("/static/images/catjam.gif") }}"></div>
+        </a>
     {% endcall %}
+
+    <script src="{{ get_url("/static/js/fedi-status.js") }}" ></script>
 {% endif %}
