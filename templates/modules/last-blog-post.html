@@ -1,0 +1,11 @@
+{% call window::draw(id="content", class="blog-post", title="Latest post: " ~ blog_last_post.frontmatter.title, title_link="{}"|format("/blog/" ~ blog_last_post.id)) %}
+    <article>
+        {% set post_length = blog_last_post.content.chars().count() %}
+        {% if post_length > 800 %}
+            {{ blog_last_post.content | truncate(800) | safe }}
+            <p><a href="/blog/{{ blog_last_post.id }}">🐱 Read more</a></p>
+        {% else %}
+            {{ blog_last_post.content | safe }}
+        {% endif %}
+    </article>
+{% endcall %}

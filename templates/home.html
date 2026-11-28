@@ -1,68 +1,15 @@
 {% extends "base.html" %}
-{% block skibidi %}
-    {% call window::draw(id="content", title="🐱") %}
-        <center>
-            <span style="font-size: 2em; line-height: 1.5em; margin: 0 5px;">Welcome!</span><br/>
-            <span style="font-size: 4em;">🐱</span>
-       </center>
-   {% endcall %}
-{% endblock skibidi %}
 {% block content %}
 	<head>
 		<title>{{ get_site_name() }}</title>
 		<meta name="description" content="UwU~" />
 	</head>
    	<div id="content-box-wide">
-  		{% call window::draw(id="content", title="B:\\") %}
-            <article>
-                <div style="display: block; float: left; margin-right: 5px; margin-bottom: 2px;">
-                    {% block skibidi %}
-                    {% endblock skibidi %}
-                </div>
-                <h3 style="margin-top: 0;">I'm Aleenn, and this is my website!</h3>
-                <p>But it is currently under a very… <b>very…</b> huge rework.</p>
-                <p>Please come back later~!</p>
-                <span>eeeee</span><br/>
-                <span>eeeee</span><br/>
-                <span>eeeee</span><br/>
-                <span>eeeee</span><br/>
-                <div style="display: block; float: right; margin-left: 5px; margin-bottom: 2px;">
-                    {% block skibidi %}
-                    {% endblock skibidi %}
-                </div>
-                <span>eeeee</span><br/>
-                <span>eeeee</span><br/>
-                <span>eeeee</span><br/>
-                <span>eeeee</span><br/>
-                <span>eeeee</span><br/>
-                <span>eeeee</span><br/>
-				<p style="font-variant-emoji: text;">~ &#x2764;&#xFE0E;</p>
- 			</article>
-  		{% endcall %}
-  		{% call window::draw(
-  		    id="content",
- 			class="blog-post",
- 			title="Latest post: " ~ blog_last_post.frontmatter.title,
- 			title_link="{}"|format("/blog/" ~ blog_last_post.id)
-  		) %}
- 			<article>
-                {% set post_length = blog_last_post.content.chars().count() %}
-                {% if post_length > 800 %}
-                    {{ blog_last_post.content | truncate(800) | safe }}
-                    <p><a href="/blog/{{ blog_last_post.id }}">🐱 Read more</a></p>
-                {% else %}
-                    {{ blog_last_post.content | safe }}
-                {% endif %}
- 			</article>
-  		{% endcall %}
+        {% include "modules/homepage-content.html" %}
+        {% include "modules/last-blog-post.html" %}
    	</div>
 
    	<div id="sidebar-right" style="display:none;">
-       	{% if let Some(fediverse) = config.extra.fediverse %}
-            {% call window::draw(id="gts-status", title=fediverse.name, style="display:none;") %}
-                {# <a href="{{ fediverse.url }}" rel="me"><div style="height: 60px; background: left / auto no-repeat url('./static/images/catjam.gif');"></div></a> #}
-                <a href="{{ fediverse.url }}" rel="me"><div style="height: 60px;"></div></a>
-            {% endcall %}
-       	{% endif %}
+        {% include "modules/sidebar-right/fedi-status.html" %}
    	</div>
 {% endblock content %}

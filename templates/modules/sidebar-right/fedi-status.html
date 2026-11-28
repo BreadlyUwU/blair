@@ -1,0 +1,6 @@
+{% if let Some(fediverse) = config.extra.fediverse %}
+    {% call window::draw(id="gts-status", title=fediverse.name, style="display:none;") %}
+        {# <a href="{{ fediverse.url }}" rel="me"><div style="height: 60px; background: left / auto no-repeat url('./static/images/catjam.gif');"></div></a> #}
+        <a href="{{ fediverse.url }}" rel="me"><div style="height: 60px;"></div></a>
+    {% endcall %}
+{% endif %}
