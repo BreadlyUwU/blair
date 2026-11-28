@@ -7,7 +7,9 @@
 		<link rel="icon" href="{{ get_url("/static/favicon.png") }}" type="image/png" />
 		<meta charset="utf-8" />
 		<meta pronouns="she/they" />
-		<meta name="fediverse:creator" content="aleenn@gts.breadcat.run" />
+        {% if let Some(fediverse) = config.extra.fediverse %}
+            <meta name="fediverse:creator" content="{{ fediverse.handle }}" />
+        {% endif %}
 		<meta name="theme-color" content="#955b33" />
 		<meta name="viewport" content="width=device-width,initial-scale=1" />
 		<meta property="og:site_name" content="{{ get_site_name() }}" />
@@ -32,5 +34,5 @@
 			{% include "modules/footer.html" %}
 		</div>
 	</body>
-	<script src="{{ get_url("/static/js/internet_time.js") }}"></script>
+	<!--<script src="{{ get_url("/static/js/internet_time.js") }}"></script>-->
 </html>
