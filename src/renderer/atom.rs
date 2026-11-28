@@ -60,7 +60,7 @@ fn build() -> String {
             id: entry_url.clone(),
             updated: published_dt,
             authors: vec![Person {
-                name: "Breadcat's Lair".to_string(),
+                name: BLAIR.website_name.clone(),
                 ..Default::default()
             }],
             categories: post.frontmatter.tags.as_ref().map_or_else(Vec::new, |tags| {
