@@ -19,12 +19,12 @@
 			{% include "modules/header.html" %}
 			<div id="mainbox">
 				<div id="sidebar-left">
-					{% include "modules/sidebar/bob.html" %}
-					{% include "modules/sidebar/toc.html" %}
+					{% include "modules/sidebar-left/bob.html" %}
+					{% include "modules/sidebar-left/toc.html" %}
 					{% if is_debug() == true %}
-						{% include "modules/sidebar/debug-menu.html" %}
+						{% include "modules/sidebar-left/debug-menu.html" %}
 					{% endif %}
-					{% include "modules/sidebar/buttons-card.html" %}
+					{% include "modules/sidebar-left/buttons-card.html" %}
 				</div>
 				{% block content %}
 				{% endblock %}
