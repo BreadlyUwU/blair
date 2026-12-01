@@ -14,7 +14,7 @@
 			{% call window::draw(id="content", back=true, title="⚠️ Drafted Blog Posts") %}
 				{% for post in posts %}
 					{% if post.frontmatter.draft == Some(true) %}
-						<div id="blog-list-item">
+						<div id="blog-list-item" title="{{ post.frontmatter.title }}">
 						<a href="{{ post.id }}">
 							<div id="blog-entry">
 								<div id="blog-entry-thumbnail">
@@ -63,7 +63,7 @@
     							</div>
     							<div id="blog-entry-info">
     								<div id="blog-entry-top">
-    									<div id="blog-entry-title">
+    									<div id="blog-entry-title" title="{{ post.frontmatter.title }}">
     										<span>{{ post.frontmatter.title }}</span>
     									</div>
     									<div id="blog-entry-date">
@@ -71,7 +71,7 @@
     									</div>
     								</div>
     								<div id="blog-entry-bot">
-    									<div id="blog-entry-description">
+    									<div id="blog-entry-description" title="{{ post.frontmatter.description }}">
     										<span>{{ post.frontmatter.description }}</span>
     									</div>
     									<div id="blog-entry-tags">
