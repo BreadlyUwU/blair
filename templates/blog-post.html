@@ -10,6 +10,22 @@
 		<meta property="og:url" content="https://breadcat.run/blog/{{post.id}}/" />
 		<meta property="og:image" content="" />
 	</head>
+	<script type="application/ld+json">
+		{
+			"@context":"https://schema.org",
+			"@type":"BlogPosting",
+			"headline":"{{ post.frontmatter.title }}",
+			"url":"{{ config.current_base_url }}/blog/{{ post.id }}",
+			"mainEntityOfPage":"{{ config.current_base_url }}/blog/{{ post.id }}",
+			"description":"{{ post.frontmatter.description | safe }}",
+			"datePublished":"{{ post.date.unwrap() }}T00:00:00.000Z",
+			"author":[{
+				"@type":"Person",
+				"name":"Aleenn",
+				"url":"{{ config.current_base_url }}"
+			}]
+		}
+	</script>
 	<div id="content-box">
 		{% call window::draw(id="content", class="blog-post", back=true, title=post.frontmatter.title) %}
 			<style>
