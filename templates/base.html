@@ -2,9 +2,9 @@
 <!DOCTYPE html>
 <html>
 	<head>
-		<link rel="stylesheet" href="{{ get_url("/static/css/base.css") }}" type="text/css" />
-		<link rel="stylesheet" href="{{ get_url("/static/css/windows.css") }}" type="text/css" />
-		<link rel="icon" href="{{ get_url("/static/favicon.png") }}" type="image/png" />
+		<link rel="stylesheet" href='{{ get_url("/static/css/base.css") }}' type="text/css" />
+		<link rel="stylesheet" href='{{ get_url("/static/css/windows.css") }}' type="text/css" />
+		<link rel="icon" href='{{ get_url("/static/favicon.png") }}' type="image/png" />
 		<meta charset="utf-8" />
 		<meta pronouns="she/they" />
         {% if let Some(fediverse) = config.extra.fediverse %}
@@ -14,7 +14,7 @@
 		<meta name="viewport" content="width=device-width,initial-scale=1" />
 		<meta property="og:site_name" content="{{ get_site_name() }}" />
 		<meta property="og:locale" content="en_US" />
-		<link rel="alternate" type="application/atom+xml" title="RSS" href="{{ get_url("/atom.xml") }}">
+		<link rel="alternate" type="application/atom+xml" title="RSS" href='{{ get_url("/atom.xml") }}'>
 	</head>
 	<body>
 		<div id="supermainbox">
@@ -35,5 +35,4 @@
 			{% include "modules/footer.html" %}
 		</div>
 	</body>
-	<!--<script src="{{ get_url("/static/js/internet_time.js") }}"></script>-->
 </html>
