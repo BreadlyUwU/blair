@@ -1,4 +1,7 @@
 {
+    "files.associations": {
+        "*.html": "jinja-html"
+    },
     "cSpell.words": [
         "askama",
         "breadcat"
