@@ -21,12 +21,13 @@
 			{# {% include "modules/header.html" %} #}
 			<div id="mainbox">
 				<div id="sidebar-left">
-					{% include "modules/sidebar-left/bob.html" %}
-					{% include "modules/sidebar-left/toc.html" %}
+					{% include "modules/widgets/bob.html" %}
+					{% include "modules/widgets/toc.html" %}
 					{% if is_debug() == true %}
-						{% include "modules/sidebar-left/debug-menu.html" %}
+						{% include "modules/widgets/debug-menu.html" %}
 					{% endif %}
-					{% include "modules/sidebar-left/buttons-card.html" %}
+					{% include "modules/widgets/buttons-card.html" %}
+        			{% include "modules/widgets/fedi-status.html" %}
 				</div>
 				{% block content %}
 				{% endblock %}
