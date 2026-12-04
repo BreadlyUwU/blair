@@ -7,7 +7,7 @@
 		<meta property="og:type" content="article" />
 		<meta property="og:title" content="{{ post.frontmatter.title }}">
 		<meta property="og:description" content="{{ post.frontmatter.description | safe }}" />
-		<meta property="og:url" content="https://breadcat.run/blog/{{post.id}}/" />
+		<meta property="og:url" content="{{ config.current_base_url }}/blog/{{ post.id }}/" />
 		<meta property="og:image" content="" />
 	</head>
 	<script type="application/ld+json">
