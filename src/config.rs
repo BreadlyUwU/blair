@@ -82,7 +82,6 @@ fn read_config_file(file: PathBuf) -> UserConfiguration {
         Ok(config) => {
             match yaml_serde::from_str::<UserConfiguration>(config.as_str()) {
                 Ok(parsed_config) => {
-                    log::debug!("Configuration ({}) succesfully parsed.", &file.into_string().unwrap());
                     return parsed_config
                 },
                 Err(e) => {
