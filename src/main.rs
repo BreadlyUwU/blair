@@ -3,15 +3,14 @@ mod server;
 mod renderer;
 mod api;
 mod health;
+mod logger;
 use config::BLAIR;
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
     println!("\x1b[1m\x1b[33mB-LAIR - The entry point to the Breadcat's Lair\x1b[0m");
-
-    #[cfg(debug_assertions)]
-    unsafe { std::env::set_var("RUST_LOG", "debug"); }
-
+    logger::init_logging();
+    
     println!(
         "- Version: \x1b[1m{}\x1b[0m\n- Mode: {}\n",
         env!("CARGO_PKG_VERSION"),
@@ -21,7 +20,6 @@ async fn main() -> std::io::Result<()> {
         }
     );
 
-    env_logger::init();
     println!("🐱 \x1b[1m\x1b[34mReady!\x1b[0m\n🌐 \x1b[1m{}\x1b[0m\n", &BLAIR.current_base_url);
     crate::server::launch()?.await?;
     Ok(())
